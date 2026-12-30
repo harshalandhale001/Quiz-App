@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quiz App</title>
+  <style>
+    body { font-family: Arial; max-width: 400px; margin: 60px auto; padding: 0 16px; text-align: center; }
+    button { display: block; width: 100%; font-size: 18px; padding: 10px; margin: 8px 0; }
+  </style>
+</head>
+<body>
+  <h1>Quiz App</h1>
+  <h2 id="question"></h2>
+  <div id="options"></div>
+
+  <script>
+    const quiz = [
+      { q: "What gives a web page its structure?", options: ["HTML", "CSS", "JavaScript"], answer: "HTML" },
+      { q: "What changes colours and fonts?", options: ["HTML", "CSS", "GitHub"], answer: "CSS" },
+      { q: "What is the first position in an array?", options: ["1", "0", "-1"], answer: "0" }
+    ];
+
+    let current = 0;
+    let score = 0;
+
+    function showQuestion() {
+      const item = quiz[current];
+      document.getElementById("question").textContent = item.q;
+      const box = document.getElementById("options");
+      box.innerHTML = "";
+
+      item.options.forEach(option => {
+        const button = document.createElement("button");
+        button.textContent = option;
+        button.onclick = () => check(option);
+        box.appendChild(button);
+      });
+    }
+
+    function check(choice) {
+      if (choice === quiz[current].answer) {
+        score = score + 1;
+      }
+      current = current + 1;
+
+      if (current < quiz.length) {
+        showQuestion();
+      } else {
+        document.getElementById("question").textContent =
+          "Your score: " + score + " / " + quiz.length;
+        document.getElementById("options").innerHTML = "";
+      }
+    }
+
+    showQuestion();
+  </script>
+</body>
+</html>
